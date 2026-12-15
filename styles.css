@@ -95,12 +95,14 @@ body.locked .screen .pixel-btn,
 body.locked .pixel-slider,
 body.locked .pixel-nav,
 body.locked .bash-launcher,
-body.locked .mystery-launcher {
+body.locked .mystery-launcher,
+body.locked .anni-launcher {
     pointer-events: none;
 }
 
 body.locked .bash-launcher,
-body.locked .mystery-launcher {
+body.locked .mystery-launcher,
+body.locked .anni-launcher {
     visibility: hidden;
 }
 
@@ -1945,6 +1947,148 @@ body.bash-open .mystery-launcher {
         font-size: 11px;
     }
     #screen-mystery {
+        padding-top: 72px;
+    }
+}
+
+/* ====================================================
+   THREE YEARS
+   ==================================================== */
+.anni-launcher {
+    position: fixed;
+    top: 122px;
+    right: 18px;
+    left: auto;
+    bottom: auto;
+    z-index: 1200;
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 9px;
+    width: max-content;
+    height: max-content;
+    background: #b91c1c;
+    color: #fff;
+    border-color: #7f1d1d;
+    box-shadow: 4px 4px 0 #7f1d1d;
+}
+
+body.anniversary-open .anni-launcher,
+body.anniversary-open .bash-launcher,
+body.anniversary-open .mystery-launcher,
+body.bash-open .anni-launcher,
+body.mystery-open .anni-launcher {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#screen-anniversary {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5300;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 50% 0%, #ffd6d6 0%, #e11d48 28%, #9f1239 62%, #4c0519 100%);
+    padding: 78px 16px 48px;
+}
+
+#screen-anniversary.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+}
+
+.anni-heart {
+    position: fixed;
+    top: -48px;
+    z-index: 5301;
+    color: #fff;
+    text-shadow: 0 2px 0 rgba(127, 29, 29, 0.45);
+    pointer-events: none;
+    animation-name: anniFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes anniFall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(24deg); opacity: 0.15; }
+}
+
+.anni-wrap {
+    width: min(640px, 94vw);
+    margin: 0 auto 28px;
+    text-align: center;
+    position: relative;
+    z-index: 5302;
+}
+
+.anni-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #ffe4e6;
+    margin-bottom: 8px;
+}
+
+.anni-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 42px;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 4px 4px 0 #9f1239;
+    margin: 0 0 8px;
+}
+
+.anni-lead {
+    font-size: 8px;
+    color: #ffe4e6;
+    margin-bottom: 16px;
+}
+
+.anni-frame {
+    margin: 0 auto 18px;
+    width: min(420px, 90vw);
+    background: #fff;
+    border: 6px solid #fff;
+    box-shadow: 8px 8px 0 #7f1d1d;
+    padding: 0;
+}
+
+.anni-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.anni-letter {
+    background: #fff7f7;
+    border: 5px solid #fff;
+    box-shadow: 8px 8px 0 #7f1d1d;
+    padding: 22px 18px 8px;
+    text-align: left;
+}
+
+.anni-letter p {
+    font-size: 8px;
+    line-height: 1.9;
+    color: #7f1d1d;
+    margin: 0 0 14px;
+}
+
+@media (max-width: 600px) {
+    .anni-launcher {
+        top: auto;
+        bottom: 16px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+    .anni-title {
+        font-size: 32px;
+    }
+    #screen-anniversary {
         padding-top: 72px;
     }
 }

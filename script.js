@@ -484,11 +484,13 @@ function setDuckState(state) {
     const keepUnlocked = document.body.classList.contains('unlocked');
     const keepBash = document.body.classList.contains('bash-open');
     const keepMystery = document.body.classList.contains('mystery-open');
+    const keepAnniversary = document.body.classList.contains('anniversary-open');
     document.body.className = '';
     if (keepLocked) document.body.classList.add('locked');
     if (keepUnlocked) document.body.classList.add('unlocked');
     if (keepBash) document.body.classList.add('bash-open');
     if (keepMystery) document.body.classList.add('mystery-open');
+    if (keepAnniversary) document.body.classList.add('anniversary-open');
     
     if (state === 'angry') {
         stopWandering(true, false);
@@ -954,6 +956,7 @@ const welcomeOverlay = document.getElementById('welcome-overlay');
 const welcomeEnter = document.getElementById('welcome-enter');
 const welcomeBash = document.getElementById('welcome-bash');
 const welcomeMystery = document.getElementById('welcome-mystery');
+const welcomeAnniversary = document.getElementById('welcome-anniversary');
 const gatePanel = document.getElementById('gate-panel');
 const passwordInput = document.getElementById('password-input');
 const loginBtn = document.getElementById('login-btn');
@@ -966,6 +969,7 @@ function revealSite(where) {
     playNotification();
     if (where === true || where === 'bash') openBirthdayBash();
     else if (where === 'mystery' || window.location.hash === '#mystery') openMystery();
+    else if (where === 'anniversary' || window.location.hash === '#anniversary') openAnniversary();
 }
 
 function attemptLogin() {
@@ -1010,6 +1014,10 @@ if (welcomeBash) {
 if (welcomeMystery) {
     welcomeMystery.addEventListener('click', () => revealSite('mystery'));
     welcomeMystery.addEventListener('mouseenter', playHoverSound);
+}
+if (welcomeAnniversary) {
+    welcomeAnniversary.addEventListener('click', () => revealSite('anniversary'));
+    welcomeAnniversary.addEventListener('mouseenter', playHoverSound);
 }
 
 // ----------------------------------------------------
@@ -1284,6 +1292,8 @@ window.addEventListener('hashchange', () => {
     else if (document.body.classList.contains('bash-open')) closeBirthdayBash();
     if (window.location.hash === '#mystery') openMystery();
     else if (document.body.classList.contains('mystery-open')) closeMystery();
+    if (window.location.hash === '#anniversary') openAnniversary();
+    else if (document.body.classList.contains('anniversary-open')) closeAnniversary();
 });
 
 // ----------------------------------------------------
@@ -1514,4 +1524,75 @@ function createStar() {
     star.style.animationDelay = (Math.random() * 2) + 's';
     
     envContainer.appendChild(star);
+}
+
+// ----------------------------------------------------
+// THREE YEARS — 16 December
+// ----------------------------------------------------
+const anniScreen = document.getElementById('screen-anniversary');
+const anniLauncher = document.getElementById('anni-launcher');
+const anniBack = document.getElementById('anni-back');
+const anniOption = document.getElementById('anniversary-option');
+let anniHeartTimer = null;
+
+function spawnAnniHeart() {
+    if (!anniScreen) return;
+    const heart = document.createElement('span');
+    heart.className = 'anni-heart';
+    heart.textContent = Math.random() > 0.35 ? '♥' : '❤';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (16 + Math.random() * 26) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heart.style.opacity = String(0.45 + Math.random() * 0.5);
+    anniScreen.appendChild(heart);
+    heart.addEventListener('animationend', () => heart.remove());
+}
+
+function openAnniversary() {
+    if (!anniScreen || !document.body.classList.contains('unlocked')) return;
+    if (document.body.classList.contains('bash-open') && typeof closeBirthdayBash === 'function') closeBirthdayBash();
+    if (document.body.classList.contains('mystery-open') && typeof closeMystery === 'function') closeMystery();
+    anniScreen.classList.remove('hide');
+    anniScreen.classList.add('show');
+    document.body.classList.add('anniversary-open');
+    if (dropdownMenu) dropdownMenu.classList.add('hidden');
+    if (window.location.hash !== '#anniversary') {
+        history.pushState({ anniversary: true }, '', '#anniversary');
+    }
+    if (!anniHeartTimer) {
+        for (let i = 0; i < 14; i++) setTimeout(spawnAnniHeart, i * 120);
+        anniHeartTimer = setInterval(spawnAnniHeart, 420);
+    }
+    playSparkleSound();
+}
+
+function closeAnniversary() {
+    if (!anniScreen) return;
+    anniScreen.classList.add('hide');
+    anniScreen.classList.remove('show');
+    document.body.classList.remove('anniversary-open');
+    if (anniHeartTimer) {
+        clearInterval(anniHeartTimer);
+        anniHeartTimer = null;
+    }
+    anniScreen.querySelectorAll('.anni-heart').forEach((heart) => heart.remove());
+    if (window.location.hash === '#anniversary') {
+        history.pushState({ anniversary: false }, '', window.location.pathname + window.location.search);
+    }
+    playPopSound();
+}
+
+if (anniLauncher) {
+    anniLauncher.addEventListener('click', openAnniversary);
+    anniLauncher.addEventListener('mouseenter', playHoverSound);
+}
+if (anniBack) {
+    anniBack.addEventListener('click', closeAnniversary);
+    anniBack.addEventListener('mouseenter', playHoverSound);
+}
+if (anniOption) {
+    anniOption.addEventListener('click', () => {
+        if (dropdownMenu) dropdownMenu.classList.add('hidden');
+        openAnniversary();
+    });
 }
